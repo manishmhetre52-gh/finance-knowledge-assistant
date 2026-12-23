@@ -7,10 +7,18 @@ name = "finance-knowledge-assistant"
 version = "0.1.0"
 description = "A grounded RAG assistant for Finance documents"
 requires-python = ">=3.11,<3.12"
-dependencies = []
+dependencies = [
+  "PyMuPDF>=1.24",
+  "python-docx>=1.1",
+]
 
 [project.optional-dependencies]
 dev = [
   "pytest>=8.0",
   "ruff>=0.5",
 ]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+exclude = ["data*", "notebooks*", "tests*"]
+
